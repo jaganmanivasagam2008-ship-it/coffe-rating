@@ -93,20 +93,16 @@ coffee.db              Created automatically at runtime
 screenshots/            Screenshot for this README
 ```
 
-## Publish to GitHub
+## Deploy to Render
 
-Create a **public** empty repository on GitHub, for example `coffee-rating-application`. Then run these commands from the project folder, replacing the URL with your own repository URL:
+The repository includes a `render.yaml` Blueprint for a paid Render web service with a 1 GB persistent disk. The app stores its SQLite database at `/var/data/coffee.db`, so votes remain available across restarts and deploys.
 
-```bash
-git init
-git add .
-git commit -m "Build coffee rating voting app"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/coffee-rating-application.git
-git push -u origin main
-```
+1. Sign in to Render and choose **New → Blueprint**.
+2. Connect `jaganmanivasagam2008-ship-it/coffe-rating` and select the `main` branch.
+3. Review the `coffee-rating-app` web service and its persistent disk, then apply the Blueprint.
+4. When the deployment finishes, open the service's `onrender.com` URL.
 
-Do not commit your virtual environment. The `.gitignore` excludes it and the runtime SQLite database. After pushing, open the repository in GitHub and check that the code and README screenshot are visible. This project is prepared locally; you must create and push to your own GitHub account to make it public.
+The persistent disk requires a paid Render service. Do not remove the disk or change `DATABASE_PATH` unless you intend to move the database.
 
 ## What I learned
 - Building JSON API endpoints with Flask.

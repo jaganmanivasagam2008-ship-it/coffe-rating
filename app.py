@@ -6,7 +6,7 @@ from pathlib import Path
 from flask import Flask, jsonify
 
 HERE = Path(__file__).resolve().parent
-DB_PATH = HERE / "coffee.db"
+DB_PATH = Path(os.environ.get("DATABASE_PATH", str(HERE / "coffee.db")))
 app = Flask(__name__)
 
 
