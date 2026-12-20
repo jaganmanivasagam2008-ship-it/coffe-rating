@@ -95,14 +95,14 @@ screenshots/            Screenshot for this README
 
 ## Deploy to Render
 
-The repository includes a `render.yaml` Blueprint for a paid Render web service with a 1 GB persistent disk. The app stores its SQLite database at `/var/data/coffee.db`, so votes remain available across restarts and deploys.
+The repository includes a `render.yaml` Blueprint for a free Render web service. The SQLite database is stored on the service's ephemeral filesystem, so votes may reset after a restart or redeploy. Use a paid persistent disk if votes must be retained.
 
 1. Sign in to Render and choose **New → Blueprint**.
 2. Connect `jaganmanivasagam2008-ship-it/coffe-rating` and select the `main` branch.
-3. Review the `coffee-rating-app` web service and its persistent disk, then apply the Blueprint.
+3. Review the free `coffee-rating-app` web service, then apply the Blueprint.
 4. When the deployment finishes, open the service's `onrender.com` URL.
 
-The persistent disk requires a paid Render service. Do not remove the disk or change `DATABASE_PATH` unless you intend to move the database.
+Free services can spin down when idle. A paid persistent disk is required to retain the SQLite database across restarts and deploys.
 
 ## What I learned
 - Building JSON API endpoints with Flask.
